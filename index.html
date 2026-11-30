@@ -114,7 +114,7 @@ button:focus-visible{outline:3px solid #ffd874;outline-offset:3px}
 
 .rescue-time{margin:5px 0 8px;color:#2c7061;font-size:16px;font-weight:900}.rescue-time strong{font-size:23px;font-variant-numeric:tabular-nums}
 #successScreen .event-card h3{margin-bottom:17px}#successScreen .result-card>#lineShareBtn{margin-top:14px}
-#identityChoices[hidden],#saintFields[hidden],#friendFields[hidden],#difficultyHint[hidden]{display:none!important}
+#identityChoices[hidden],#saintFields[hidden],#friendFields[hidden],#difficultyHint[hidden],#invitationQuestion[hidden],#submitResponseBtn[hidden],#responseStatus[hidden]{display:none!important}
 #saintFields{margin-bottom:8px}.no-inviter{display:flex!important;align-items:center;gap:8px;margin-top:10px}.no-inviter input{width:20px;height:20px;min-height:0;padding:0;margin:0;accent-color:#328371}.no-inviter:has(input:checked){color:#276b56}
 .difficulty-question{color:#293c5e;font-size:21px;margin:16px 0 3px}.retry-actions{display:flex;gap:10px}.retry-actions button{flex:1}.retry-actions #retryBtn{background:#ece5d7;color:#43505f;box-shadow:inset 0 -3px 0 #d6cdbd}.retry-actions button:disabled{opacity:.45;cursor:default}.difficulty-hint{font-size:12px;margin:9px 0 0}
 
@@ -223,9 +223,9 @@ html.liff-share-mode #liffShareScreen{min-height:100dvh;display:flex;align-items
                 <label class="choice"><input type="radio" name="identity" value="福音朋友"><span>我是福音朋友</span></label>
               </div>
             </fieldset>
-            <div class="invitation-question">
+            <div id="invitationQuestion" class="invitation-question" hidden>
               <label for="inviteCount">② 我會邀人（幾人）</label>
-              <div class="count-control"><button type="button" id="minusCount" aria-label="邀請人數減一">－</button><input id="inviteCount" type="number" inputmode="numeric" min="0" max="99" step="1" value="0" required aria-label="我會邀請的人數"><span>人</span><button type="button" id="plusCount" aria-label="邀請人數加一">＋</button></div>
+              <div class="count-control"><button type="button" id="minusCount" aria-label="邀請人數減一">－</button><input id="inviteCount" disabled type="number" inputmode="numeric" min="0" max="99" step="1" value="0" aria-label="我會邀請的人數"><span>人</span><button type="button" id="plusCount" aria-label="邀請人數加一">＋</button></div>
             </div>
             <div id="attendDetails" class="attend-details" hidden>
               <div id="saintFields" hidden>
@@ -239,8 +239,8 @@ html.liff-share-mode #liffShareScreen{min-height:100dvh;display:flex;align-items
                 <label class="no-inviter"><input id="noInviter" type="checkbox"> 無（沒有邀請人）</label>
               </div>
             </div>
-            <button id="submitResponseBtn" type="submit" class="submit-response-btn">送出回覆 ✓</button>
-            <div id="responseStatus" class="response-status" role="status" aria-live="polite"></div>
+            <button id="submitResponseBtn" hidden type="submit" class="submit-response-btn">送出回覆 ✓</button>
+            <div id="responseStatus" hidden class="response-status" role="status" aria-live="polite"></div>
           </form>
         </div>
         <a id="lineShareBtn" class="primary-btn" href="https://liff.line.me/2012848185-7ucSa1wT/?share=1" target="_blank" rel="noopener">傳給 LINE 好友 <span aria-hidden="true">↗</span></a>
@@ -946,6 +946,11 @@ html.liff-share-mode #liffShareScreen{min-height:100dvh;display:flex;align-items
     const identity = attending ? responseForm.querySelector('input[name="identity"]:checked')?.value : '';
     const saint = identity === '聖徒', friend = identity === '福音朋友';
     $('identityChoices').hidden = !attending;
+    $('invitationQuestion').hidden = !attending;
+    $('inviteCount').disabled = !attending;
+    $('inviteCount').required = attending;
+    $('submitResponseBtn').hidden = !attending;
+    responseStatus.hidden = !attending;
     attendDetails.hidden = !(saint || friend);
     $('saintFields').hidden = !saint;
     $('friendFields').hidden = !friend;
@@ -990,9 +995,10 @@ html.liff-share-mode #liffShareScreen{min-height:100dvh;display:flex;align-items
     const button = $('submitResponseBtn');
     if (button.disabled) return;
     const answer = responseForm.querySelector('input[name="attend"]:checked');
+    // 不參加或尚未選擇，不送出任何資料，也不要求填寫邀請人數。
+    if (answer?.value !== '會') return;
     const inviteValue = String($('inviteCount').value).trim();
     const inviteCount = Number(inviteValue);
-    if (!answer) { setResponseStatus('請先回答是否會參加。', true); return; }
     if (!inviteValue || !Number.isInteger(inviteCount) || inviteCount < 0 || inviteCount > 99) {
       setResponseStatus('邀請人數請輸入 0 至 99 的整數。', true); return;
     }
@@ -1015,6 +1021,8 @@ html.liff-share-mode #liffShareScreen{min-height:100dvh;display:flex;align-items
     const payload = {submissionId:getSubmissionId(),attend:answer.value,inviteCount,
       identity,careZone,district,fullName,inviter,wolvesHit,gameDuration,difficultyLevel};
     button.disabled = true;
+    const attendanceChoices = responseForm.querySelectorAll('input[name="attend"]');
+    attendanceChoices.forEach(input => { input.disabled = true; });
     setResponseStatus('正在儲存回覆…');
     try {
       const result = await apiRequest('submit', payload);
@@ -1023,7 +1031,10 @@ html.liff-share-mode #liffShareScreen{min-height:100dvh;display:flex;align-items
     } catch (err) {
       console.error('Submission API error', err);
       setResponseStatus('未收到儲存確認，請檢查網路並重新送出。', true);
-    } finally { button.disabled = false; }
+    } finally {
+      button.disabled = false;
+      attendanceChoices.forEach(input => { input.disabled = false; });
+    }
   });
 
   function openHelp() { if(state==='playing')pausedForHelp=true;showOnly('help'); }
