@@ -375,7 +375,9 @@ html.liff-share-mode #liffShareScreen{min-height:100dvh;display:flex;align-items
     canvas.height = Math.round(bounds.height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     // 不依賴固定手機尺寸；安全區和底部操作提示都保留空間。
-    goalY = Math.max(200, Math.min(246, h * 0.255));
+    // 安全平台的標籤位於 goalY - 94；預留 HUD 的實際高度，避免被覆蓋。
+    const hudBottom = document.querySelector('.hud').getBoundingClientRect().bottom - bounds.top;
+    goalY = Math.max(hudBottom + 106, Math.min(246, h * 0.255));
     floorY = Math.max(goalY + 175, h - 116);
   }
 
@@ -463,7 +465,7 @@ html.liff-share-mode #liffShareScreen{min-height:100dvh;display:flex;align-items
     floatingText.push({ x, y, text, color, life: .75 });
   }
 
-  function wolfMinY() { return goalY - 82; }
+  function wolfMinY() { return goalY - 63; }
 
   function spawnWolf() {
     // 四個方向輪流來襲；上方也能出現野狼。
