@@ -66,6 +66,7 @@ button:focus-visible{outline:3px solid #ffd874;outline-offset:3px}
 
 /* 兩頁式開始流程與成功後互動回覆卡 */
 .cover-card{padding:24px clamp(19px,6vw,32px) 22px;overflow:auto;max-height:calc(100dvh - 26px);background:linear-gradient(170deg,#fcf5e7,#f7e9d2);}
+.entry-topline{display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left}.entry-topline .tag,.entry-topline .cover-tag{min-width:0;letter-spacing:0;padding:7px 9px}.skip-btn{flex-shrink:0;min-height:36px;padding:6px 11px;border:1px solid #cbbda5;border-radius:12px;background:#ffffff70;color:#536273;font-size:12px;font-weight:800;white-space:nowrap}.skip-btn:active{background:#eadfc9}#successScreen.skipped .success-pill,#successScreen.skipped .success-illustration,#successScreen.skipped .rescue-time,#successScreen.skipped .emphasis{display:none}#successScreen.skipped #successTitle{margin:4px 0 15px}
 .cover-tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.08em;color:#6b5d49;background:#eadfc9;border-radius:20px;padding:8px 13px}
 .cover-scene{height:clamp(195px,33vh,285px);position:relative;overflow:hidden;margin:12px auto 5px;max-width:350px;border-radius:22px;background:radial-gradient(circle at 50% 46%,#638fa1 0,#426e83 35%,#233854 85%);box-shadow:inset 0 0 20px #1c2b47a6}
 .cover-scene:after{content:"";position:absolute;inset:auto 0 0;height:20%;background:linear-gradient(0deg,#243752ae,transparent);pointer-events:none}
@@ -163,7 +164,7 @@ html.liff-share-mode #liffShareScreen{min-height:100dvh;display:flex;align-items
     <!-- 第一頁：封面 -->
     <section id="coverScreen" class="overlay visible" aria-labelledby="coverTitle">
       <div class="cover-card panel">
-        <div class="cover-tag">12/24 青職福音聚會 · 互動小遊戲</div>
+        <div class="entry-topline"><div class="cover-tag">12/24 青職福音聚會 · 互動小遊戲</div><button type="button" id="skipCoverBtn" class="skip-btn" aria-label="跳過遊戲，前往報名與邀請卡">Skip ›</button></div>
         <div class="cover-scene" aria-hidden="true">
           <span class="cover-moon"></span><span class="cover-rope"></span>
           <img class="cover-sheep" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTc2IiBhcmlhLWxhYmVsPSLlsI/nvooiIHJvbGU9ImltZyI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Indvb2wiIHgxPSIwIiB4Mj0iMC43IiB5MT0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmZlZjgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkYmU3ZjMiLz48L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJmYWNlIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZTZkOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y3YmZhZSIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJzaGFkb3ciPjxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjMiIGZsb29kLWNvbG9yPSIjMWEyMzQ0IiBmbG9vZC1vcGFjaXR5PSIwLjMyIi8+PC9maWx0ZXI+CiAgPC9kZWZzPgogIDxnIGZpbHRlcj0idXJsKCNzaGFkb3cpIj4KICAgIDxwYXRoIGQ9Ik01MiAxMTkgUTQ0IDEzMiA1MiAxNTEgUTYxIDE1NiA2OCAxNDkgTDcyIDEyMiBaIiBmaWxsPSIjNTg1NTc4IiBzdHJva2U9IiM0NjQzNjEiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTExOSAxMTkgUTExNSAxMzUgMTI0IDE1MSBRMTMzIDE1NiAxNDAgMTQ4IEwxMzkgMTE3IFoiIGZpbGw9IiM1ODU1NzgiIHN0cm9rZT0iIzQ2NDM2MSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNMTM0IDkxIFExNTUgNzYgMTU1IDk5IFExNTMgMTEyIDE0MyAxMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UzZWRmMiIgc3Ryb2tlLXdpZHRoPSIxNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8ZyBmaWxsPSJ1cmwoI3dvb2wpIiBzdHJva2U9IiNiZGNiZGMiIHN0cm9rZS13aWR0aD0iMi41Ij4KICAgICAgPGNpcmNsZSBjeD0iNDYiIGN5PSI4MSIgcj0iMjYiLz48Y2lyY2xlIGN4PSI2OCIgY3k9IjYyIiByPSIyOCIvPjxjaXJjbGUgY3g9IjkzIiBjeT0iNjAiIHI9IjMwIi8+PGNpcmNsZSBjeD0iMTIxIiBjeT0iNzgiIHI9IjI2Ii8+PGNpcmNsZSBjeD0iMTI3IiBjeT0iMTA1IiByPSIyNSIvPjxjaXJjbGUgY3g9IjEwOSIgY3k9IjEyNCIgcj0iMjUiLz48Y2lyY2xlIGN4PSI3MyIgY3k9IjEyOCIgcj0iMzAiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjEwNiIgcj0iMjUiLz4KICAgIDwvZz4KICAgIDxwYXRoIGQ9Ik04MCAyNiBRODYgNDAgODAgNDciIHN0cm9rZT0iI2M4OTk2MiIgc3Ryb2tlLXdpZHRoPSI4IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxjaXJjbGUgY3g9IjgwIiBjeT0iMjQiIHI9IjExIiBmaWxsPSIjZjRjODdmIiBzdHJva2U9IiM5NDY3NGMiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgPGNpcmNsZSBjeD0iODAiIGN5PSIyNCIgcj0iNSIgZmlsbD0iIzUzM2I0MyIvPgogICAgPHBhdGggZD0iTTUwIDc3IFE4NiA5OCAxMTkgNzgiIHN0cm9rZT0iI2Q1OWI2NSIgc3Ryb2tlLXdpZHRoPSI5IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik01MCA3NyBRODYgOTggMTE5IDc4IiBzdHJva2U9IiNmZmU2YWUiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNNjAgODggUTUwIDY4IDM2IDcyIFEyNSA3OSA0MiA5NSBaIiBmaWxsPSIjZmZlMWQxIiBzdHJva2U9IiNkZWFmYTgiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICA8cGF0aCBkPSJNMTEwIDg4IFExMjggNjYgMTQwIDc0IFExNDcgODUgMTIyIDk1IFoiIGZpbGw9IiNmZmUxZDEiIHN0cm9rZT0iI2RlYWZhOCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgIDxlbGxpcHNlIGN4PSI4OSIgY3k9Ijk3IiByeD0iMzciIHJ5PSIzOCIgZmlsbD0idXJsKCNmYWNlKSIgc3Ryb2tlPSIjZDg5YjlmIiBzdHJva2Utd2lkdGg9IjMiLz4KICAgIDxlbGxpcHNlIGN4PSI3NSIgY3k9IjkyIiByeD0iNSIgcnk9IjciIGZpbGw9IiMzMTM1NGIiLz48ZWxsaXBzZSBjeD0iMTAzIiBjeT0iOTIiIHJ4PSI1IiByeT0iNyIgZmlsbD0iIzMxMzU0YiIvPgogICAgPGNpcmNsZSBjeD0iNzYiIGN5PSI4OSIgcj0iMiIgZmlsbD0id2hpdGUiLz48Y2lyY2xlIGN4PSIxMDQiIGN5PSI4OSIgcj0iMiIgZmlsbD0id2hpdGUiLz4KICAgIDxjaXJjbGUgY3g9IjYyIiBjeT0iMTA2IiByPSI4IiBmaWxsPSIjZjhhNGE1IiBvcGFjaXR5PSIuNjUiLz48Y2lyY2xlIGN4PSIxMTUiIGN5PSIxMDYiIHI9IjgiIGZpbGw9IiNmOGE0YTUiIG9wYWNpdHk9Ii42NSIvPgogICAgPHBhdGggZD0iTTgxIDExMSBRODkgMTE5IDk3IDExMSBROTYgMTI5IDg4IDEyOCBRODAgMTI0IDgxIDExMVoiIGZpbGw9IiNhNzVjNjkiLz4KICAgIDxwYXRoIGQ9Ik04MyAxMTcgUTkwIDExNiA5NCAxMTkiIHN0cm9rZT0iI2ZmZDVkMCIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIi8+CiAgICA8ZyBmaWxsPSJ1cmwoI3dvb2wpIiBzdHJva2U9IiNkMWRjZTciIHN0cm9rZS13aWR0aD0iMiI+PGNpcmNsZSBjeD0iNjMiIGN5PSI2NyIgcj0iMTYiLz48Y2lyY2xlIGN4PSI4NCIgY3k9IjYwIiByPSIxNyIvPjxjaXJjbGUgY3g9IjEwNiIgY3k9IjY3IiByPSIxNSIvPjwvZz4KICA8L2c+Cjwvc3ZnPgo=" alt="" width="200" height="200">
@@ -182,7 +183,7 @@ html.liff-share-mode #liffShareScreen{min-height:100dvh;display:flex;align-items
     <!-- 第二頁：玩法說明 -->
     <section id="introScreen" class="overlay" aria-labelledby="introTitle">
       <div class="intro-card panel">
-        <div class="tag">第二頁 ／ 遊戲玩法說明</div>
+        <div class="entry-topline"><div class="tag">第二頁 ／ 遊戲玩法說明</div><button type="button" id="skipIntroBtn" class="skip-btn" aria-label="跳過遊戲，前往報名與邀請卡">Skip ›</button></div>
         <div class="intro-illustration"><div class="halo"></div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTc2IiBhcmlhLWxhYmVsPSLlrrPmgJXnmoTlsI/nvooiIHJvbGU9ImltZyI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Indvb2wiIHgxPSIwIiB4Mj0iMC43IiB5MT0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmZlZjgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkYmU3ZjMiLz48L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJmYWNlIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZTZkOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y3YmZhZSIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJzaGFkb3ciPjxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjMiIGZsb29kLWNvbG9yPSIjMWEyMzQ0IiBmbG9vZC1vcGFjaXR5PSIwLjMyIi8+PC9maWx0ZXI+CiAgPC9kZWZzPgogIDxnIGZpbHRlcj0idXJsKCNzaGFkb3cpIj4KICAgIDxwYXRoIGQ9Ik01MiAxMTkgUTQ0IDEzMiA1MiAxNTEgUTYxIDE1NiA2OCAxNDkgTDcyIDEyMiBaIiBmaWxsPSIjNTg1NTc4IiBzdHJva2U9IiM0NjQzNjEiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTExOSAxMTkgUTExNSAxMzUgMTI0IDE1MSBRMTMzIDE1NiAxNDAgMTQ4IEwxMzkgMTE3IFoiIGZpbGw9IiM1ODU1NzgiIHN0cm9rZT0iIzQ2NDM2MSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNMTM0IDkxIFExNTUgNzYgMTU1IDk5IFExNTMgMTEyIDE0MyAxMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UzZWRmMiIgc3Ryb2tlLXdpZHRoPSIxNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8ZyBmaWxsPSJ1cmwoI3dvb2wpIiBzdHJva2U9IiNiZGNiZGMiIHN0cm9rZS13aWR0aD0iMi41Ij4KICAgICAgPGNpcmNsZSBjeD0iNDYiIGN5PSI4MSIgcj0iMjYiLz48Y2lyY2xlIGN4PSI2OCIgY3k9IjYyIiByPSIyOCIvPjxjaXJjbGUgY3g9IjkzIiBjeT0iNjAiIHI9IjMwIi8+PGNpcmNsZSBjeD0iMTIxIiBjeT0iNzgiIHI9IjI2Ii8+PGNpcmNsZSBjeD0iMTI3IiBjeT0iMTA1IiByPSIyNSIvPjxjaXJjbGUgY3g9IjEwOSIgY3k9IjEyNCIgcj0iMjUiLz48Y2lyY2xlIGN4PSI3MyIgY3k9IjEyOCIgcj0iMzAiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjEwNiIgcj0iMjUiLz4KICAgIDwvZz4KICAgIDxwYXRoIGQ9Ik04MCAyNiBRODYgNDAgODAgNDciIHN0cm9rZT0iI2M4OTk2MiIgc3Ryb2tlLXdpZHRoPSI4IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxjaXJjbGUgY3g9IjgwIiBjeT0iMjQiIHI9IjExIiBmaWxsPSIjZjRjODdmIiBzdHJva2U9IiM5NDY3NGMiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgPGNpcmNsZSBjeD0iODAiIGN5PSIyNCIgcj0iNSIgZmlsbD0iIzUzM2I0MyIvPgogICAgPHBhdGggZD0iTTUwIDc3IFE4NiA5OCAxMTkgNzgiIHN0cm9rZT0iI2Q1OWI2NSIgc3Ryb2tlLXdpZHRoPSI5IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik01MCA3NyBRODYgOTggMTE5IDc4IiBzdHJva2U9IiNmZmU2YWUiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNNjAgODggUTUwIDY4IDM2IDcyIFEyNSA3OSA0MiA5NSBaIiBmaWxsPSIjZmZlMWQxIiBzdHJva2U9IiNkZWFmYTgiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICA8cGF0aCBkPSJNMTEwIDg4IFExMjggNjYgMTQwIDc0IFExNDcgODUgMTIyIDk1IFoiIGZpbGw9IiNmZmUxZDEiIHN0cm9rZT0iI2RlYWZhOCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgIDxlbGxpcHNlIGN4PSI4OSIgY3k9Ijk3IiByeD0iMzciIHJ5PSIzOCIgZmlsbD0idXJsKCNmYWNlKSIgc3Ryb2tlPSIjZDg5YjlmIiBzdHJva2Utd2lkdGg9IjMiLz4KICAgIDxwYXRoIGQ9Ik02OCA4MyBRNzQgNzkgODEgNzUgTTk3IDc1IFExMDQgNzkgMTEwIDgzIiBzdHJva2U9IiM1NzQ0NTkiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz48ZWxsaXBzZSBjeD0iNzUiIGN5PSI5MiIgcng9IjciIHJ5PSI5IiBmaWxsPSIjMzEzNTRiIi8+PGVsbGlwc2UgY3g9IjEwMyIgY3k9IjkyIiByeD0iNyIgcnk9IjkiIGZpbGw9IiMzMTM1NGIiLz4KICAgIDxjaXJjbGUgY3g9Ijc2IiBjeT0iODkiIHI9IjIiIGZpbGw9IndoaXRlIi8+PGNpcmNsZSBjeD0iMTA0IiBjeT0iODkiIHI9IjIiIGZpbGw9IndoaXRlIi8+CiAgICA8Y2lyY2xlIGN4PSI2MiIgY3k9IjEwNiIgcj0iOCIgZmlsbD0iI2Y4YTRhNSIgb3BhY2l0eT0iLjY1Ii8+PGNpcmNsZSBjeD0iMTE1IiBjeT0iMTA2IiByPSI4IiBmaWxsPSIjZjhhNGE1IiBvcGFjaXR5PSIuNjUiLz4KICAgIDxwYXRoIGQ9Ik04MCAxMjAgUTg5IDEwNCA5OCAxMjAgUTg5IDExNiA4MCAxMjBaIiBmaWxsPSIjYTc1YzY5IiBzdHJva2U9IiNhNzVjNjkiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik02NSA5OSBRNTkgMTA5IDY0IDExMiBRNzAgMTExIDY1IDk5WiBNMTEzIDk5IFExMDggMTA5IDExNCAxMTIgUTExOSAxMDkgMTEzIDk5WiIgZmlsbD0iI2Q4ZjRmZiIgc3Ryb2tlPSIjN2FiNWQ0IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogICAgPGcgZmlsbD0idXJsKCN3b29sKSIgc3Ryb2tlPSIjZDFkY2U3IiBzdHJva2Utd2lkdGg9IjIiPjxjaXJjbGUgY3g9IjYzIiBjeT0iNjciIHI9IjE2Ii8+PGNpcmNsZSBjeD0iODQiIGN5PSI2MCIgcj0iMTciLz48Y2lyY2xlIGN4PSIxMDYiIGN5PSI2NyIgcj0iMTUiLz48L2c+CiAgPC9nPgo8L3N2Zz4K" alt="掛在繩上害怕的小羊" width="162" height="160"><span class="sparkle s1">✦</span><span class="sparkle s2">✧</span></div>
         <h1 id="introTitle">救援<span>指南</span></h1>
         <p class="intro-subtitle">需要同時守住小羊，擊退野狼！</p>
@@ -398,7 +399,29 @@ html.liff-share-mode #liffShareScreen{min-height:100dvh;display:flex;align-items
     ).join(' ');
   }
 
+  function setResultMode(skipped) {
+    $('successScreen').classList.toggle('skipped', skipped);
+    $('successTitle').textContent = skipped ? '平安抵家' : '你救回了小羊！';
+    $('againBtn').textContent = skipped ? '開始遊戲' : '再玩一次';
+  }
+
+  function skipGame() {
+    if (state !== 'cover' && state !== 'intro') return;
+    state = 'skipped';
+    pausedForHelp = false;
+    gameDuration = 0; wolvesHit = 0;
+    $('rescueSeconds').textContent = '0';
+    $('tapCue').classList.remove('show');
+    $('invitationPreview').hidden = true;
+    hideToast();
+    setResponseStatus('');
+    setResultMode(true);
+    showOnly('success');
+    $('successScreen').querySelector('.result-card').scrollTop = 0;
+  }
+
   function resetGame() {
+    setResultMode(false);
     state = 'playing';
     setResponseStatus('');
     pausedForHelp = false;
@@ -489,6 +512,7 @@ html.liff-share-mode #liffShareScreen{min-height:100dvh;display:flex;align-items
   function gameWon() {
     if (state !== 'playing') return;
     state = 'won';
+    setResultMode(false);
     gameDuration = Math.max(1, Math.round(activeElapsed));
     progress = 100;
     $('tapCue').classList.remove('show');
@@ -1038,8 +1062,10 @@ html.liff-share-mode #liffShareScreen{min-height:100dvh;display:flex;align-items
   });
 
   function openHelp() { if(state==='playing')pausedForHelp=true;showOnly('help'); }
-  function closeHelp() { pausedForHelp=false;showOnly(state==='cover'?'cover':state==='intro'?'intro':state==='won'?'success':state==='lost'?'fail':null);lastFrameAt=performance.now(); }
+  function closeHelp() { pausedForHelp=false;showOnly(state==='cover'?'cover':state==='intro'?'intro':(state==='won'||state==='skipped')?'success':state==='lost'?'fail':null);lastFrameAt=performance.now(); }
   $('enterBtn').addEventListener('click', () => { state='intro'; showOnly('intro'); });
+  $('skipCoverBtn').addEventListener('click',skipGame);
+  $('skipIntroBtn').addEventListener('click',skipGame);
   $('startBtn').addEventListener('click',resetGame);
   $('retryBtn').addEventListener('click',resetGame);
   $('easyRetryBtn').addEventListener('click',()=>{
